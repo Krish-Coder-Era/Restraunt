@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>RK Pahadi Kitchen | QR Menu</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Fonts: Playfair Display & Work Sans (from new design system) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Work+Sans:wght@400;500;600;700&amp;display=swap"
+    rel="stylesheet" />
+  <!-- Material Symbols -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error": "#ba1a1a",
+            "on-surface-variant": "#444843",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed": "#f0e0cc",
+            "secondary-fixed-dim": "#efc04e",
+            "on-tertiary-fixed": "#221a0e",
+            "on-secondary": "#ffffff",
+            "outline-variant": "#c4c8c1",
+            "surface-container-low": "#f3f4ef",
+            "on-primary-fixed-variant": "#404941",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "tertiary": "#251e11",
+            "surface-container-highest": "#e1e3de",
+            "secondary-container": "#f2c351", /* Warm Gold */
+            "inverse-on-surface": "#f0f1ec",
+            "inverse-surface": "#2e312e",
+            "on-primary-container": "#959f94",
+            "inverse-primary": "#bfc9be",
+            "on-primary-fixed": "#151e16",
+            "surface-tint": "#576158",
+            "on-secondary-fixed-variant": "#5a4300",
+            "surface-bright": "#f8faf5",
+            "surface-container": "#edeee9",
+            "primary": "#182119",
+            "surface-variant": "#e1e3de",
+            "on-secondary-container": "#745700",
+            "on-background": "#191c19",
+            "outline": "#747873",
+            "on-primary": "#ffffff",
+            "tertiary-fixed-dim": "#d3c4b1",
+            "primary-container": "#2d362e",
+            "surface-dim": "#d9dbd5",
+            "on-tertiary-fixed-variant": "#4f4537",
+            "on-surface": "#191c19",
+            "error-container": "#ffdad6",
+            "secondary": "#f2c351", /* Warm Gold as Primary Accent */
+            "background": "#f8faf5",
+            "secondary-fixed": "#ffdf9b",
+            "surface-container-high": "#e7e9e3",
+            "on-tertiary-container": "#a89b89",
+            "tertiary-container": "#3c3325",
+            "on-secondary-fixed": "#251a00",
+            "surface-container-lowest": "#ffffff",
+            "surface": "#f8faf5",
+            "primary-fixed": "#dbe5d9",
+            "primary-fixed-dim": "#bfc9be"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "lg": "48px",
+            "margin-mobile": "16px",
+            "margin-desktop": "64px",
+            "xs": "4px",
+            "md": "24px",
+            "sm": "12px",
+            "xl": "80px",
+            "gutter": "24px"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Playfair Display"],
+            "headline-md": ["Playfair Display"],
+            "display-lg": ["Playfair Display"],
+            "body-md": ["Work Sans"],
+            "headline-lg": ["Playfair Display"],
+            "label-lg": ["Work Sans"],
+            "label-md": ["Work Sans"],
+            "body-lg": ["Work Sans"],
+            "headline-sm": ["Playfair Display"],
+            "title-lg": ["Playfair Display"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["28px", { "lineHeight": "1.3", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "title-lg": ["24px", { "lineHeight": "32px", "fontWeight": "500" }]
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8faf5;
+      /* surface */
+      overflow-x: hidden;
+    }
+
+    .glass-header {
+      background: rgba(248, 250, 245, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .menu-slider-container {
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .menu-slider-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .menu-page {
+      scroll-snap-align: center;
+    }
+
+    .mountain-divider {
+      mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .active-dot {
+      width: 24px;
+      background-color: #f2c351;
+      /* secondary / gold */
+    }
+
+    .pinch-hint {
+      animation: pulse-hint 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse-hint {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.6;
+      }
+
+      50% {
+        transform: scale(1.1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body class="antialiased text-on-surface">
+  <!-- Header Section -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-header border-b border-outline/10">
+    <div class="flex items-center justify-between px-margin-mobile py-base max-w-[1200px] mx-auto">
+      <div class="flex items-center gap-sm">
+        <img alt="RK Pahadi Kitchen Logo" class="w-10 h-10 object-contain"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuA58_hYhnmlTJJ9snRHNjZdSyu_mXbj3G-n34mNeppdyFE7AB7jyyNcOvmrG4oO4V_X0OZJkYYGznAxSQebSwAytJebBChoUDWxhk63HIVeLSvDicm7qj_UxEWT88c1bEo-CWOsGaFDJHlsL1ihWGw00KWuQurbypWAUYub-FfsjryU73fkuaPBaO1qJFpsvbmhRkypT4JPiVAZwlEu0WTkloj9aTf3TKZDRN0G_QYrc_WsGKJ49iIwxFUgQ07IqF4jDjtXQrK6K73C" />
+        <h1 class="font-headline-sm text-headline-sm text-primary tracking-tight">RK Pahadi Kitchen</h1>
+      </div>
+      <button class="text-on-surface-variant hover:opacity-80 transition-opacity">
+        <span class="material-symbols-outlined text-[28px]">menu</span>
+      </button>
+    </div>
+  </header>
+  <!-- Main Content Canvas -->
+  <main class="pt-[56px]">
+    <!-- Hero Section -->
+    <section class="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+      <!-- Hero Background -->
+      <div class="absolute inset-0 z-0">
+        <div class="absolute inset-0 bg-primary/50 z-10"></div>
+        <div class="w-full h-full bg-cover bg-center scale-105 transition-transform duration-1000 ease-out" id="hero-bg"
+          style="background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLs7jo5B1j5-NCnN9wbQ83tgWrSFpy27yCi9wFw_MiSEGm8KzTjIl2MoXcGdFKJ-cHaTjEVgNJTFL8nR-CLYy-kqW0RINtM5LiAqAorxgk5lwHc1GQmqYtBh3WqWQWKExGJ_7I6esVjY1kClBZpQvQ9f0xJlFmCBgUjLhroZeG3GM2SfxuQaSAKZdfo1JML8LNeluWKBklf3h_QX1IucBT5HqOajDFQGj2nUAtaIp27PBS33RjGqU80LlTnJ')">
+        </div>
+      </div>
+      <!-- Hero Content -->
+      <div class="relative z-20 px-margin-mobile text-center text-on-primary">
+        <span class="font-label-md text-label-md uppercase tracking-[0.2em] mb-sm block opacity-90">Himalayan Culinary
+          Artistry</span>
+        <h2
+          class="font-headline-lg-mobile text-headline-lg-mobile md:font-display-lg md:text-display-lg mb-md leading-tight">
+          Authentic Pahadi Taste,<br /><span class="italic text-secondary font-medium">Served Fresh.</span>
+        </h2>
+        <p class="font-body-md text-body-md max-w-[400px] mx-auto mb-lg opacity-90 leading-relaxed">
+          Welcome to RK Pahadi Kitchen. Scan, browse, and enjoy our authentic mountain-inspired cuisine.
+        </p>
+        <a class="inline-flex items-center justify-center px-lg py-md bg-secondary text-primary font-label-lg text-label-lg rounded shadow-xl hover:scale-[1.02] active:scale-95 transition-all duration-200"
+          href="#menu-viewer">
+          VIEW MENU
+          <span class="material-symbols-outlined ml-base text-[18px]">arrow_downward</span>
+        </a>
+      </div>
+      <!-- Bottom Gradient -->
+      <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-background to-transparent z-10"></div>
+    </section>
+    <!-- Menu Viewer Section -->
+    <section class="py-xl bg-background" id="menu-viewer">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="px-margin-mobile mb-md flex justify-between items-end">
+          <div>
+            <h3 class="font-headline-md text-headline-md text-primary">Discover Our Menu</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">Handcrafted flavors from the peaks</p>
+          </div>
+          <div class="hidden md:flex gap-xs items-center text-on-surface-variant/60 font-label-md text-label-md">
+            <span class="material-symbols-outlined text-secondary">zoom_in</span>
+            Pinch to explore
+          </div>
+        </div>
+        <!-- Horizontal Slider -->
+        <div class="relative group">
+          <div class="menu-slider-container flex overflow-x-auto gap-md px-margin-mobile pb-lg" id="slider">
+            <!-- Page 1 -->
+            <div
+              class="menu-page flex-none w-[85vw] md:w-[400px] aspect-[1/1.414] bg-surface-container-lowest rounded overflow-hidden shadow-md border border-outline/10">
+              <img alt="Menu Page 1" class="w-full h-full object-cover"
+                src="Screenshot 2026-06-16 135138.png" />
+            </div>
+            <!-- Page 2 -->
+            <div
+              class="menu-page flex-none w-[85vw] md:w-[400px] aspect-[1/1.414] bg-surface-container-lowest rounded overflow-hidden shadow-md border border-outline/10">
+              <img alt="Menu Page 2" class="w-full h-full object-cover"
+                src="Screenshot 2026-06-16 135149.png" />
+            </div>
+            <!-- Page 3 -->
+            <div
+              class="menu-page flex-none w-[85vw] md:w-[400px] aspect-[1/1.414] bg-surface-container-lowest rounded overflow-hidden shadow-md border border-outline/10">
+              <img alt="Menu Page 3" class="w-full h-full object-cover"
+                src="Screenshot 2026-06-16 135158.png" />
+            </div>
+            <!-- Page 4 -->
+            <div
+              class="menu-page flex-none w-[85vw] md:w-[400px] aspect-[1/1.414] bg-surface-container-lowest rounded overflow-hidden shadow-md border border-outline/10">
+              <img alt="Menu Page 4" class="w-full h-full object-cover"
+                src="Screenshot 2026-06-16 135206.png" />
+            </div>
+          </div>
+          <!-- Page Indicators -->
+          <div class="flex justify-center gap-base mt-base items-center">
+            <div class="indicator-dot w-2 h-2 rounded-full bg-outline-variant transition-all duration-300 active-dot"
+              data-page="0"></div>
+            <div class="indicator-dot w-2 h-2 rounded-full bg-outline-variant transition-all duration-300"
+              data-page="1"></div>
+            <div class="indicator-dot w-2 h-2 rounded-full bg-outline-variant transition-all duration-300"
+              data-page="2"></div>
+            <div class="indicator-dot w-2 h-2 rounded-full bg-outline-variant transition-all duration-300"
+              data-page="3"></div>
+          </div>
+        </div>
+        <!-- Accessibility Hint (Mobile Only) -->
+        <div class="mt-md flex justify-center md:hidden">
+          <div
+            class="pinch-hint flex items-center gap-xs px-sm py-xs bg-surface-container rounded-full border border-outline/10 text-on-surface-variant font-label-md text-[12px]">
+            <span class="material-symbols-outlined text-[18px] text-secondary">pinch</span>
+            Pinch to zoom for details
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Mountain Divider -->
+    <div class="w-full h-24 mountain-divider opacity-10 flex items-end justify-center pointer-events-none">
+      <span class="material-symbols-outlined text-[120px] leading-none text-primary">landscape</span>
+    </div>
+    <!-- Reservations CTA -->
+    <section class="px-margin-mobile py-xl text-center max-w-[800px] mx-auto">
+      <div class="bg-primary-container p-lg rounded-xl shadow-2xl relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 text-on-primary-container/5 pointer-events-none">
+          <span class="material-symbols-outlined text-[200px]">restaurant</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-primary font-bold mb-sm">Visit Us in the Hills</h3>
+        <p class="font-body-md text-body-md text-on-primary/80 mb-md">Experience the warmth of Pahadi hospitality in
+          person. We suggest booking in advance for weekends.</p>
+        <button
+          class="bg-secondary text-primary px-lg py-md rounded font-label-lg text-label-lg hover:brightness-110 transition-all shadow-lg active:scale-95 duration-200">
+          BOOK A TABLE
+        </button>
+      </div>
+    </section>
+  </main>
+  <!-- Footer Section -->
+  <footer class="bg-primary text-on-primary w-full rounded-t-xl mt-xl">
+    <div class="max-w-[1200px] mx-auto px-margin-mobile py-lg flex flex-col md:flex-row justify-between gap-xl">
+      <!-- Brand & Tagline -->
+      <div class="flex-1">
+        <div class="flex items-center gap-base mb-sm">
+          <img alt="Logo" class="w-8 h-8 brightness-0 invert opacity-80"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA58_hYhnmlTJJ9snRHNjZdSyu_mXbj3G-n34mNeppdyFE7AB7jyyNcOvmrG4oO4V_X0OZJkYYGznAxSQebSwAytJebBChoUDWxhk63HIVeLSvDicm7qj_UxEWT88c1bEo-CWOsGaFDJHlsL1ihWGw00KWuQurbypWAUYub-FfsjryU73fkuaPBaO1qJFpsvbmhRkypT4JPiVAZwlEu0WTkloj9aTf3TKZDRN0G_QYrc_WsGKJ49iIwxFUgQ07IqF4jDjtXQrK6K73C" />
+          <h4 class="font-headline-sm text-headline-sm text-secondary leading-none">RK Pahadi Kitchen</h4>
+        </div>
+        <p class="font-body-md text-body-md text-on-primary/70 italic max-w-[300px]">
+          Culinary Artistry in the Peaks. Preserving traditional recipes with modern elegance.
+        </p>
+      </div>
+      <!-- Details Grid -->
+      <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-md">
+        <div>
+          <h5 class="font-label-md text-label-md text-secondary mb-sm uppercase tracking-wider">Contact</h5>
+          <ul class="space-y-xs font-body-md text-body-md text-on-primary/80">
+            <li class="flex items-center gap-base"><span
+                class="material-symbols-outlined text-[18px] text-secondary">call</span> +91 98765 43210</li>
+            <li class="flex items-center gap-base"><span
+                class="material-symbols-outlined text-[18px] text-secondary">mail</span> hello@rkpahadi.com</li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-label-md text-label-md text-secondary mb-sm uppercase tracking-wider">Opening Hours</h5>
+          <ul class="space-y-xs font-body-md text-body-md text-on-primary/80">
+            <li>Mon - Sun: 11:00 AM - 10:30 PM</li>
+            <li>Brunch (Weekends): 10:00 AM</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Social & Location -->
+      <div class="flex-1">
+        <h5 class="font-label-md text-label-md text-secondary mb-sm uppercase tracking-wider">Location</h5>
+        <p class="font-body-md text-body-md text-on-primary/80 mb-md">
+          Mall Road, Near Heritage Point,<br />Mussoorie, Uttarakhand 248179
+        </p>
+        <div class="flex gap-md">
+          <a class="text-on-primary/60 hover:text-secondary transition-colors" href="#"><span
+              class="material-symbols-outlined text-[24px]">public</span></a>
+          <a class="text-on-primary/60 hover:text-secondary transition-colors" href="#"><span
+              class="material-symbols-outlined text-[24px]">share</span></a>
+          <a class="text-on-primary/60 hover:text-secondary transition-colors" href="#"><span
+              class="material-symbols-outlined text-[24px]">place</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-on-primary/10 py-md px-margin-mobile text-center">
+      <p class="font-label-md text-[10px] text-on-primary/50">
+        © 2024 RK Pahadi Kitchen. Culinary Artistry in the Peaks. Designed for the authentic mountain soul.
+      </p>
+    </div>
+  </footer>
+  <script>
+    // Micro-interaction for Hero parallax
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const heroBg = document.getElementById('hero-bg');
+      if (heroBg) {
+        heroBg.style.transform = `scale(1.05) translateY(${scrolled * 0.15}px)`;
+      }
+    });
+
+    // Menu Slider Logic
+    const slider = document.getElementById('slider');
+    const dots = document.querySelectorAll('.indicator-dot');
+
+    slider.addEventListener('scroll', () => {
+      const scrollWidth = slider.scrollWidth - slider.clientWidth;
+      const scrollLeft = slider.scrollLeft;
+      const index = Math.round((scrollLeft / scrollWidth) * (dots.length - 1));
+      updateDots(index);
+    });
+
+    function updateDots(index) {
+      dots.forEach((dot, i) => {
+        if (i === index) {
+          dot.classList.add('active-dot');
+          dot.classList.remove('w-2');
+        } else {
+          dot.classList.remove('active-dot');
+          dot.classList.add('w-2');
+        }
+      });
+    }
+
+    // Smooth scroll for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
